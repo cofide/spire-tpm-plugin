@@ -95,9 +95,7 @@ func (p *Plugin) Validate(_ context.Context, req *configv1.ValidateRequest) (*co
 
 func (p *Plugin) getOpenConfig() (*attest.OpenConfig, error) {
 	if p.config.TPMPath == "" {
-		return &attest.OpenConfig{
-			TPMVersion: attest.TPMVersion20,
-		}, nil
+		return &attest.OpenConfig{}, nil
 	}
 
 	tpmSocket, err := common.OpenTPMSocket(p.config.TPMPath)
@@ -106,7 +104,6 @@ func (p *Plugin) getOpenConfig() (*attest.OpenConfig, error) {
 	}
 
 	return &attest.OpenConfig{
-		TPMVersion:     attest.TPMVersion20,
 		CommandChannel: tpmSocket,
 	}, nil
 }
