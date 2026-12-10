@@ -266,9 +266,8 @@ func (p *Plugin) Attest(stream nodeattestorv1.NodeAttestor_AttestServer) error {
 	}
 
 	ap := attest.ActivationParameters{
-		TPMVersion: attest.TPMVersion20,
-		EK:         ek.Public,
-		AK:         *attestationData.AK,
+		EK: ek.Public,
+		AK: *attestationData.AK,
 	}
 
 	secret, ec, err := ap.Generate()
